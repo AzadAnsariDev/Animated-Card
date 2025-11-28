@@ -1,0 +1,96 @@
+@font-face {
+    font-family: scary;
+    src: url(./Blood\ Victim\ Zombie.ttf);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,body{
+width:100%;
+height : 100%;
+}
+
+    @property --bgColor{
+        syntax : '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+        
+    }
+main{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+
+    @keyframes change {
+        from {
+            --bgColor : 0deg
+        }
+        to{
+            --bgColor:360deg
+        }
+    }
+
+    @keyframes changeImg {
+        0%{
+            background-image: url(./images/img1.png);
+        }
+        100%{
+            background-image: url(./images/img2.png);
+        }
+    }
+
+    #box{
+        width: 300px;
+        display: flex;
+        flex-direction: column;
+        color: white;
+        padding: 0px 10px 10px 10px;
+        gap: 1rem;
+        &:hover{
+        border-radius: 20px;
+        box-shadow: 0 0 60px  rgb(190, 14, 8) ;
+        background:
+        linear-gradient(black) padding-box,
+        conic-gradient(from var(--bgColor), black, rgb(190, 14, 8)) border-box;
+        border: 5px solid transparent;
+        animation: change 8s infinite;
+        }
+        &:hover #img{
+            animation: changeImg 8s infinite;
+        }
+        &:hover p{
+            display: flex;
+        }
+
+        h1{
+            font-family: scary;
+            color: lightseagreen;
+            letter-spacing: 3px;
+        }
+        p{
+            font-family: scary;
+            color: lightseagreen;
+            letter-spacing: 3px;
+            display: none;
+        }
+
+
+        #img{
+            height: 40vh;
+            width: 100%;
+            background-image: url(./images/img1.png);
+            background-size: cover;
+            background-position: center;
+            
+        }
+
+    }
+}
+
